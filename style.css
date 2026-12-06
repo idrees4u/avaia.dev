@@ -124,9 +124,8 @@ a,button{
 }
 
 .nav-actions{
-    display: flex;
+    display: none;
     gap: 0.5rem;
-    align-items: center;
 }
 
 .nav-actions button{
@@ -898,6 +897,7 @@ button.btn{
 .nav-bar.open ul li:nth-child(3){ transition-delay: 0.15s; }
 .nav-bar.open ul li:nth-child(4){ transition-delay: 0.20s; }
 .nav-bar.open ul li:nth-child(5){ transition-delay: 0.25s; }
+.nav-bar.open ul li:nth-child(6){ transition-delay: 0.30s; }
 
 
     .card{
@@ -1208,15 +1208,37 @@ body::before{
     color: var(--color-primary);
 }
 
-/* Dark-mode toggle: one small icon button at the right end of the nav.
-   The hamburger stays hidden on desktop, so the bar does not get crowded. */
-.theme-toggle{
+/* Dark-mode toggle: it lives at the end of the menu list.
+   On desktop the label is hidden, so it reads as one small moon icon
+   at the right end of the links. On mobile the menu is a vertical
+   dropdown, so the toggle becomes a full-width row inside it. */
+.nav-bar ul li.theme-item{
+    display: flex;
+    align-items: center;
+}
+
+.nav-bar ul li .theme-toggle{
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    font-size: 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-bar ul li .theme-toggle:hover{
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.theme-label{
+    display: none;
 }
 
 /* ---------- Dark mode ----------
@@ -1268,5 +1290,28 @@ body::before{
 @media (max-width: 800px){
     [data-theme="dark"] .nav-bar ul{
         background: var(--color-surface);
+    }
+}
+
+@media (max-width: 800px){
+    .nav-bar ul li.theme-item{
+        width: 100%;
+    }
+
+    .nav-bar ul li .theme-toggle{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        height: auto;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 7px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 0.875rem;
+    }
+
+    .theme-label{
+        display: inline;
     }
 }

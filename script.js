@@ -12,6 +12,8 @@ function applyTheme(theme) {
   themeIcon.className = theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
   themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   themeBtn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const themeLabel = themeBtn.querySelector('.theme-label');
+  if (themeLabel) themeLabel.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
 }
 
 applyTheme(localStorage.getItem('avaia-theme') === 'dark' ? 'dark' : 'light');
@@ -20,6 +22,7 @@ themeBtn.addEventListener('click', () => {
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   localStorage.setItem('avaia-theme', next);
   applyTheme(next);
+  setMenu(false);  // close the mobile menu after picking a theme
 });
 
 // ---------- Nav active pill (click) ----------
