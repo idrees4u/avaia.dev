@@ -1198,13 +1198,6 @@ body::before{
     }
 }
 
-/* New <A/> logo mark in the nav, next to the word Avaia */
-.logo-mark{
-    width: 28px;
-    height: 28px;
-    vertical-align: -7px;
-    margin-right: 8px;
-}
 
 /* Small tech line under each project card */
 .card-tech{
