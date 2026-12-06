@@ -22,6 +22,11 @@ themeBtn.addEventListener('click', () => {
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   localStorage.setItem('avaia-theme', next);
   applyTheme(next);
+  // spin the icon, then clear the class so it can spin again next time
+  themeBtn.classList.remove('switching');
+  void themeBtn.offsetWidth;
+  themeBtn.classList.add('switching');
+  themeIcon.addEventListener('animationend', () => themeBtn.classList.remove('switching'), { once: true });
   setMenu(false);  // close the mobile menu after picking a theme
 });
 
