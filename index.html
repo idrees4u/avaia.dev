@@ -4,6 +4,9 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
+   <script>
+      try { if (localStorage.getItem("avaia-theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
+   </script>
    <link rel="stylesheet" href="style.css">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
@@ -48,6 +51,9 @@
          </li>
       </ul>
       <div class="nav-actions">
+         <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <i class="ri-moon-line"></i>
+         </button>
          <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
             <span class="bars"><span></span><span></span><span></span></span>
          </button>

@@ -1,6 +1,27 @@
 const root = document.documentElement;
 root.classList.add('js');  // enables scroll-reveal styles only when JS runs
 
+// ---------- Dark / light mode ----------
+// Saved choice wins; a tiny script in <head> already applied it before
+// the page painted, so this just wires up the button and the icon.
+const themeBtn = document.querySelector('#theme-toggle');
+const themeIcon = themeBtn.querySelector('i');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeIcon.className = theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
+  themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  themeBtn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+applyTheme(localStorage.getItem('avaia-theme') === 'dark' ? 'dark' : 'light');
+
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('avaia-theme', next);
+  applyTheme(next);
+});
+
 // ---------- Nav active pill (click) ----------
 const links = document.querySelectorAll('.nav-bar ul li a');
 
