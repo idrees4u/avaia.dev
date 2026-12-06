@@ -1052,7 +1052,7 @@ body::before{
 
 .card-img{ border-radius: 8px; }
 .card-link{ border-radius: 8px; }
-.card-num{ color: var(--accent-teal); }
+.card-num{ color: var(--color-primary); }
 
 .stack-card{
     border: 1px solid var(--color-border);
