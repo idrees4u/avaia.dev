@@ -1,0 +1,215 @@
+const root = document.documentElement;
+root.classList.add('js');  // enables scroll-reveal styles only when JS runs
+
+// ---------- Nav active pill (click) ----------
+const links = document.querySelectorAll('.nav-bar ul li a');
+
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    links.forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+const nav = document.querySelector('.nav-bar');
+const menuBtn = document.querySelector('#menu-toggle');
+
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+
+// close after picking a link
+links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+// close when tapping outside, or pressing Esc
+document.addEventListener('click', (e) => {
+  if (!nav.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false);
+});
+
+// ---------- Typewriter ----------
+if (typeof Typed !== "undefined"){
+  new Typed('#typed', {
+  strings: ['Website Developer', 'GIS Specialist', 'Data Scientist', 'Associate Surveyor'],
+  typeSpeed: 60,
+  backSpeed: 35,
+  backDelay: 1500,
+  loop: true
+});
+}
+
+// ---------- Carousel ----------
+// 1. create the variables first
+const track = document.querySelector('.carousel-track');
+const firstCard = track.querySelector('.card');
+const gap = parseInt(getComputedStyle(track).columnGap);
+
+// 2. then the code that uses them
+const cards = track.querySelectorAll('.card');
+const dotsBox = document.querySelector('#dots');
+const step = () => firstCard.offsetWidth + gap;
+
+// build one dot per card
+
+cards.forEach((card, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'dot';
+  dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+  dot.addEventListener('click', () => track.scrollTo({ left: i * step() }));
+  dotsBox.appendChild(dot);
+});
+
+function updateDots() {
+  let index = Math.round(track.scrollLeft / step());
+  const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  if (atEnd) index = cards.length - 1;
+  [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === index));
+}
+
+track.addEventListener('scroll', updateDots);
+updateDots();
+
+
+// mouse drag (touch screens already swipe natively)
+let isDown = false, startX = 0, startScroll = 0;
+
+track.addEventListener('dragstart', e => e.preventDefault());
+
+track.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse') return;
+  isDown = true;
+  startX = e.clientX;
+  startScroll = track.scrollLeft;
+  track.classList.add('dragging');
+});
+
+window.addEventListener('pointermove', e => {
+  if (!isDown) return;
+  track.scrollLeft = startScroll - (e.clientX - startX);
+});
+
+window.addEventListener('pointerup', () => {
+  if (!isDown) return;
+  isDown = false;
+  track.classList.remove('dragging');
+  track.scrollTo({ left: Math.round(track.scrollLeft / step()) * step() });
+});
+
+// ---------- Active nav pill on scroll ----------
+const sections = document.querySelectorAll('section[id]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const match = document.querySelector(`.nav-bar ul li a[href="#${entry.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, {
+  rootMargin: '-40% 0px -55% 0px'
+});
+
+sections.forEach(section => observer.observe(section));
+
+const toolsModal = document.querySelector('#tools-modal');
+
+document.querySelector('#tools-open').addEventListener('click', () => {
+  toolsModal.showModal();
+});
+
+document.querySelector('#tools-close').addEventListener('click', () => {
+  toolsModal.close();
+});
+
+// close when clicking the dark area outside the box
+toolsModal.addEventListener('click', (e) => {
+  if (e.target === toolsModal) toolsModal.close();
+});
+
+
+
+const form = document.querySelector('.contact-form');
+const formModal = document.querySelector('#form-modal');
+const modalIcon = document.querySelector('#form-modal-icon');
+const modalTitle = document.querySelector('#form-modal-title');
+const modalText = document.querySelector('#form-modal-text');
+
+function showFormModal(ok) {
+  formModal.classList.toggle('error', !ok);
+  modalIcon.className = ok ? 'ri-checkbox-circle-line' : 'ri-error-warning-line';
+  modalTitle.textContent = ok ? 'Message sent' : 'Something went wrong';
+  modalText.textContent = ok
+    ? "We'll get back to you shortly."
+    : 'Your message was not sent. Please try again.';
+  formModal.showModal();
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    });
+
+    if (response.ok) {
+      form.reset();
+      showFormModal(true);
+    } else {
+      showFormModal(false);
+    }
+  } catch (error) {
+    showFormModal(false);
+  }
+
+  button.disabled = false;
+  button.textContent = 'Send message';
+});
+
+document.querySelector('#form-modal-close').addEventListener('click', () => formModal.close());
+
+formModal.addEventListener('click', (e) => {
+  if (e.target === formModal) formModal.close();
+});
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', () => btn.classList.add('pressed'));
+
+  btn.addEventListener('animationend', (e) => {
+    if (e.animationName === 'shine') btn.classList.remove('pressed');
+  });
+});
+
+
+// ---------- Scroll reveal ----------
+const revealEls = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target); // reveal once, then stop watching
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach((el) => revealObserver.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
