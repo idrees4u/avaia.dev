@@ -952,20 +952,6 @@ body{
     background-position: center, center, center, center;
 }
 
-/* Fine topographic linework: a quiet nod to surveying and GIS. */
-body::before{
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .34;
-    background-image: url("images/avaia-contours.svg");
-    background-repeat: no-repeat;
-    background-position: right 4vw top 8vh;
-    background-size: min(58vw, 760px) auto;
-}
-
 .nav-bar{
     background: #FFFFFF;
     backdrop-filter: none;
@@ -1114,11 +1100,6 @@ body::before{
 }
 
 @media (max-width: 700px){
-    body::before{
-        background-position: right -100px top 12vh;
-        background-size: 420px auto;
-        opacity: .22;
-    }
     .hero{
         min-height: 68vh;
     }
