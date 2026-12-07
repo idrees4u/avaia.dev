@@ -940,30 +940,11 @@ button.btn{
 }
 
 body{
-    position: relative;
-    isolation: isolate;
+    min-height: 100vh;
     background-color: var(--color-background);
-    background-image:
-        radial-gradient(ellipse at 8% 8%, rgba(40,85,197,.075), transparent 32%),
-        radial-gradient(ellipse at 92% 42%, rgba(21,154,156,.055), transparent 30%),
-        linear-gradient(rgba(40,85,197,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(40,85,197,.035) 1px, transparent 1px);
-    background-size: auto, auto, 34px 34px, 34px 34px;
-    background-position: center, center, center, center;
-}
-
-/* Fine topographic linework: a quiet nod to surveying and GIS. */
-body::before{
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: .34;
-    background-image: url("images/avaia-contours.svg");
-    background-repeat: no-repeat;
-    background-position: right 4vw top 8vh;
-    background-size: min(58vw, 760px) auto;
+    background-image: radial-gradient(circle at 50% 0%, var(--color-primary-soft), transparent 50%),radial-gradient(var(--color-border) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    color: var(--color-text);
 }
 
 .nav-bar{
@@ -1114,11 +1095,6 @@ body::before{
 }
 
 @media (max-width: 700px){
-    body::before{
-        background-position: right -100px top 12vh;
-        background-size: 420px auto;
-        opacity: .22;
-    }
     .hero{
         min-height: 68vh;
     }
@@ -1284,14 +1260,6 @@ body::before{
     --glass-border: #3B4D6B;
     --accent-teal: #2DD4BF;
     --accent-amber: #E5A04B;
-}
-
-[data-theme="dark"] body{
-    background-image:
-        radial-gradient(ellipse at 8% 8%, rgba(107,143,224,.10), transparent 32%),
-        radial-gradient(ellipse at 92% 42%, rgba(45,212,191,.06), transparent 30%),
-        linear-gradient(rgba(107,143,224,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(107,143,224,.05) 1px, transparent 1px);
 }
 
 [data-theme="dark"] .nav-bar,
