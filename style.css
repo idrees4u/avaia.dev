@@ -1294,6 +1294,16 @@ body::before{
         linear-gradient(90deg, rgba(107,143,224,.05) 1px, transparent 1px);
 }
 
+/* The contour vector was the one thing that didn't change in dark
+   mode: its lines were still the deep light-mode blue (#2855C5),
+   so on the dark navy background they looked muddy and almost
+   disappeared. Use the lighter dark-mode blue (#6B8FE0) instead,
+   and lift it a little so it reads as quiet linework again. */
+[data-theme="dark"] body::before{
+    background-image: url("images/avaia-contours-dark.svg");
+    opacity: .45;
+}
+
 [data-theme="dark"] .nav-bar,
 [data-theme="dark"] .card,
 [data-theme="dark"] .stack-card,
