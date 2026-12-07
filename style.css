@@ -940,11 +940,16 @@ button.btn{
 }
 
 body{
-    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
     background-color: var(--color-background);
-    background-image: radial-gradient(circle at 50% 0%, var(--color-primary-soft), transparent 50%),radial-gradient(var(--color-border) 1px, transparent 1px);
-    background-size: 100% 100%, 24px 24px;
-    color: var(--color-text);
+    background-image:
+        radial-gradient(ellipse at 8% 8%, rgba(40,85,197,.075), transparent 32%),
+        radial-gradient(ellipse at 92% 42%, rgba(21,154,156,.055), transparent 30%),
+        linear-gradient(rgba(40,85,197,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(40,85,197,.035) 1px, transparent 1px);
+    background-size: auto, auto, 34px 34px, 34px 34px;
+    background-position: center, center, center, center;
 }
 
 /* Fine topographic linework: a quiet nod to surveying and GIS. */
