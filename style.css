@@ -1273,15 +1273,15 @@ body::before{
    are overridden here too. */
 [data-theme="dark"]{
     --color-primary: #6B8FE0;
-    --color-background: #0F172A;
-    --color-text: #E8EEF7;
-    --color-muted: #94A3B8;
-    --color-border: #26344D;
-    --color-surface: #1A2438;
-    --color-primary-soft: #1E2F52;
-    --glass-bg-1: #1A2438;
-    --glass-bg-2: #1A2438;
-    --glass-border: #26344D;
+    --color-background: #1E293B;
+    --color-text: #EDF2F9;
+    --color-muted: #A8B6CC;
+    --color-border: #3B4D6B;
+    --color-surface: #2A3A55;
+    --color-primary-soft: #2C4266;
+    --glass-bg-1: #2A3A55;
+    --glass-bg-2: #2A3A55;
+    --glass-border: #3B4D6B;
     --accent-teal: #2DD4BF;
     --accent-amber: #E5A04B;
 }
