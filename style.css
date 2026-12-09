@@ -974,14 +974,25 @@ body{
     position: relative;
     isolation: isolate;
     min-height: min(76vh, 760px);
+    /* Maya fix 2 of 8: hero text in a proper column, aligned with the
+       About/cards container below, with the circle in its own right
+       column instead of floating over the empty middle. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+    align-items: center;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.hero > *{
+    grid-column: 1;
 }
 
 .hero::after{
     content: "";
-    position: absolute;
-    z-index: -1;
-    right: 2%;
-    top: 17%;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    justify-self: center;
     width: clamp(170px, 24vw, 310px);
     aspect-ratio: 1;
     border: 1px solid rgba(40,85,197,.16);
@@ -1101,9 +1112,15 @@ body{
 
 @media (max-width: 700px){
     .hero{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         min-height: 68vh;
     }
     .hero::after{
+        position: absolute;
+        grid-column: auto;
+        grid-row: auto;
         right: -5%;
         top: 10%;
         width: 180px;
