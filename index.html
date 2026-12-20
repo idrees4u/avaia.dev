@@ -7,7 +7,7 @@
    <script>
       try { if (localStorage.getItem("avaia-theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
    </script>
-   <link rel="stylesheet" href="style.css?v=8">
+   <link rel="stylesheet" href="style.css?v=10">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
@@ -32,7 +32,7 @@
 </head>
 <body>
    <nav class="nav-bar"> 
-      <a href="#home" class = "logo">Avaia</a>
+      <a href="#home" class="logo" aria-label="Avaia home"><img class="logo-icon" src="images/avaia-icon.svg" alt="avaia"></a>
       <ul>
          <li>
             <a href="#home" class = "active">Home</a>
