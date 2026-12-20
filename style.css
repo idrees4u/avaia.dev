@@ -1346,15 +1346,17 @@ body{
     }
 }
 
-/* Message feedback keeps its meaning in both modes:
-   green for sent, red for not sent, even in purple/black dark mode. */
+/* Message feedback, restored to the original design:
+   success = teal/green icon on a pale tint, normal primary button.
+   error = red icon on a pale red tint, red button.
+   Only the icon tint is kept readable in purple/black dark mode. */
 #form-modal:not(.error) .modal-icon{
-    background: rgba(34, 197, 94, 0.14);
-    color: #16A34A;
+    background: #E4F3F3;
+    color: #159A9C;
 }
 
 #form-modal:not(.error) .modal-close{
-    background: #16A34A;
+    background: var(--color-primary);
 }
 
 #form-modal.error .modal-icon{
@@ -1367,21 +1369,21 @@ body{
 }
 
 [data-theme="dark"] #form-modal:not(.error) .modal-icon{
-    background: rgba(74, 222, 128, 0.16);
-    color: #4ADE80;
+    background: rgba(45, 212, 191, 0.14);
+    color: #2DD4BF;
 }
 
 [data-theme="dark"] #form-modal:not(.error) .modal-close{
-    background: #16A34A;
+    background: var(--color-primary);
     color: #FFFFFF;
 }
 
 [data-theme="dark"] #form-modal.error .modal-icon{
-    background: rgba(248, 113, 113, 0.16);
+    background: rgba(239, 68, 68, 0.14);
     color: #F87171;
 }
 
 [data-theme="dark"] #form-modal.error .modal-close{
-    background: #DC2626;
+    background: #EF4444;
     color: #FFFFFF;
 }
