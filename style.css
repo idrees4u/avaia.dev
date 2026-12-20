@@ -116,6 +116,10 @@ a,button{
     height: 42px;
 }
 
+.logo-icon-dark{ display: none; }
+[data-theme="dark"] .logo-icon-light{ display: none; }
+[data-theme="dark"] .logo-icon-dark{ display: block; }
+
 .nav-bar ul li a:hover{
     color: var(--color-primary);
     background: var(--color-primary-soft);
@@ -1257,18 +1261,36 @@ body{
    A few surfaces were set to plain white in the blue edition, so those
    are overridden here too. */
 [data-theme="dark"]{
-    --color-primary: #6B8FE0;
-    --color-background: #1E293B;
-    --color-text: #EDF2F9;
-    --color-muted: #A8B6CC;
-    --color-border: #3B4D6B;
-    --color-surface: #2A3A55;
-    --color-primary-soft: #2C4266;
-    --glass-bg-1: #2A3A55;
-    --glass-bg-2: #2A3A55;
-    --glass-border: #3B4D6B;
-    --accent-teal: #2DD4BF;
+    --color-primary: #B026FF;
+    --color-background: #0B0B0F;
+    --color-text: #F5F5F7;
+    --color-muted: #A1A1AA;
+    --color-border: #26262E;
+    --color-surface: #17171D;
+    --color-primary-soft: #2A1238;
+    --glass-bg-1: #17171D;
+    --glass-bg-2: #17171D;
+    --glass-border: #26262E;
+    --accent-teal: #C77DFF;
     --accent-amber: #E5A04B;
+}
+
+[data-theme="dark"] body{
+    background-image:
+        radial-gradient(ellipse at 8% 8%, rgba(176,38,255,.10), transparent 32%),
+        radial-gradient(ellipse at 92% 42%, rgba(176,38,255,.06), transparent 30%),
+        linear-gradient(rgba(176,38,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176,38,255,.045) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .card:hover{ border-color: rgba(176,38,255,.55); }
+
+[data-theme="dark"] .hero::after{
+    border-color: rgba(176,38,255,.22);
+    background:
+        radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(176,38,255,.09) 34.5% 35%, transparent 35.5% 54%, rgba(176,38,255,.18) 54.5% 55%, transparent 55.5%),
+        radial-gradient(circle at 50% 50%, rgba(176,38,255,.07), transparent 68%);
+    box-shadow: 0 0 0 22px rgba(176,38,255,.03), 0 0 0 46px rgba(176,38,255,.025);
 }
 
 [data-theme="dark"] .nav-bar,
