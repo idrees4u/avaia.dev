@@ -9,6 +9,8 @@ const themeIcon = themeBtn.querySelector('i');
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
+  const themeColorMeta = document.querySelector('#theme-color-meta');
+  if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'dark' ? '#0B0B0F' : '#F4F7FC');
   themeIcon.className = theme === 'dark' ? 'ri-sun-line' : 'ri-moon-line';
   themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   themeBtn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
