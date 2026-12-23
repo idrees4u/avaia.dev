@@ -1393,9 +1393,9 @@ body{
 .santa-hat{
     display: none;
     position: absolute;
-    top: -13px;
-    right: -14px;
-    width: 32px;
+    top: -20px;
+    right: -18px;
+    width: 48px;
     transform: rotate(14deg);
     pointer-events: none;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
