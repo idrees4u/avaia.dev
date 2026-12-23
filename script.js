@@ -244,12 +244,3 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('visible'));
 }
-
-// Christmas cap on the logo: 23 December to 5 January only.
-(function () {
-  const now = new Date();
-  const month = now.getMonth() + 1;
-  const day = now.getDate();
-  const isChristmasSeason = (month === 12 && day >= 23) || (month === 1 && day <= 5);
-  if (isChristmasSeason) document.body.classList.add('christmas');
-})();
