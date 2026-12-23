@@ -1387,3 +1387,25 @@ body{
     background: #EF4444;
     color: #FFFFFF;
 }
+
+/* Christmas cap on the logo, 23 Dec to 5 Jan only (JS adds the class). */
+.logo{ position: relative; }
+.santa-hat{
+    display: none;
+    position: absolute;
+    top: -13px;
+    right: -14px;
+    width: 32px;
+    transform: rotate(14deg);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
+    z-index: 2;
+}
+body.christmas .santa-hat{ display: block; animation: santa-sway 2.6s ease-in-out infinite; transform-origin: 20% 90%; }
+@keyframes santa-sway{
+    0%, 100%{ transform: rotate(11deg); }
+    50%{ transform: rotate(18deg); }
+}
+@media (prefers-reduced-motion: reduce){
+    body.christmas .santa-hat{ animation: none; }
+}
