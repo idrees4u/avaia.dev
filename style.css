@@ -1406,13 +1406,6 @@ html, body{ overflow-x: clip; }
 .hero-visual-chips span{ padding:7px 12px; border-radius:999px; background:var(--color-primary-soft); color:var(--color-primary); font-size:.8rem; font-weight:600; }
 .card-visit{ display:inline-block; margin-top:14px; color:var(--color-primary); font-weight:600; font-size:.9rem; text-decoration:none; }
 .card-visit:hover{ text-decoration:underline; }
-.carousel-dots{ gap:2px; }
-.dot{ width:32px; height:32px; background:transparent; position:relative; }
-.dot::after{ content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; border-radius:999px; background:var(--color-muted); opacity:.45; transform:translate(-50%,-50%); transition:width .3s ease,background .3s ease,opacity .3s ease; }
-.dot:hover{ background:transparent; opacity:1; transform:none; }
-.dot:hover::after{ background:var(--color-primary); opacity:.7; }
-.dot.active{ width:40px; background:transparent; }
-.dot.active::after{ width:24px; background:var(--color-primary); opacity:1; }
 .carousel-dots[hidden]{ display:none; }
 .form-field{ display:flex; flex-direction:column; gap:7px; text-align:left; }
 .form-field label{ font-family:"Space Grotesk",sans-serif; font-size:.88rem; font-weight:600; color:var(--color-text); }
