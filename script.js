@@ -67,6 +67,7 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- Typewriter ----------
 if (typeof Typed !== "undefined"){
+  document.querySelector('#typed').textContent = '';
   new Typed('#typed', {
   strings: ['Website Developer', 'GIS Specialist', 'Data Scientist', 'Associate Surveyor'],
   typeSpeed: 60,
@@ -93,18 +94,27 @@ cards.forEach((card, i) => {
   const dot = document.createElement('button');
   dot.className = 'dot';
   dot.setAttribute('aria-label', `Go to project ${i + 1}`);
-  dot.addEventListener('click', () => track.scrollTo({ left: i * step() }));
+  dot.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: 'smooth' }));
   dotsBox.appendChild(dot);
 });
 
 function updateDots() {
+  const scrollable = track.scrollWidth > track.clientWidth + 2;
+  dotsBox.hidden = !scrollable;
+  if (!scrollable) return;
   let index = Math.round(track.scrollLeft / step());
+  index = Math.max(0, Math.min(cards.length - 1, index));
   const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   if (atEnd) index = cards.length - 1;
-  [...dotsBox.children].forEach((d, i) => d.classList.toggle('active', i === index));
+  [...dotsBox.children].forEach((d, i) => {
+    d.classList.toggle('active', i === index);
+    if (i === index) d.setAttribute('aria-current', 'true');
+    else d.removeAttribute('aria-current');
+  });
 }
 
-track.addEventListener('scroll', updateDots);
+track.addEventListener('scroll', updateDots, { passive: true });
+window.addEventListener('resize', updateDots);
 updateDots();
 
 

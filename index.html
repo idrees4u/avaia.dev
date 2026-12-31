@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
    <meta charset="UTF-8">
@@ -7,31 +7,37 @@
    <script>
       try { if (localStorage.getItem("avaia-theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
    </script>
-   <link rel="stylesheet" href="style.css?v=16">
+   <link rel="stylesheet" href="style.css?v=17">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
    <link rel="manifest" href="manifest.webmanifest">
    <meta id="theme-color-meta" name="theme-color" content="#F4F7FC">
    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js" defer></script>
-   <script src="script.js?v=4" defer></script>
-   <style>
-      @import url('https://fonts.googleapis.com/css2?family=Boldonse&display=swap');
-      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
-   </style>
-   <title>Avaia Dev.</title>
-   <meta name="description" content="Idrees, Avaia Dev. I build websites, map the land, and turn data into decisions.">
+   <script src="script.js?v=5" defer></script>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boldonse&family=Space+Grotesk:wght@300..700&display=swap">
+   <title>Idrees Mobolade | Avaia Dev</title>
+   <meta name="description" content="Idrees Mobolade is the developer behind Avaia Dev. I build websites, map the land with GIS, and turn data into decisions.">
+   <meta name="author" content="Idrees Mobolade">
+   <meta name="robots" content="index, follow">
+   <link rel="canonical" href="https://avaiadev.vercel.app/">
    <meta property="og:type" content="website">
-   <meta property="og:title" content="Avaia Dev — Idrees">
+   <meta property="og:title" content="Idrees Mobolade | Avaia Dev">
+   <meta property="og:site_name" content="Avaia Dev">
    <meta property="og:description" content="I build websites, map the land, and turn data into decisions.">
    <meta property="og:url" content="https://avaiadev.vercel.app/">
    <meta property="og:image" content="https://avaiadev.vercel.app/images/og-image.png?v=2">
    <meta property="og:image:width" content="1200">
    <meta property="og:image:height" content="630">
    <meta name="twitter:card" content="summary_large_image">
-   <meta name="twitter:title" content="Avaia Dev — Idrees">
+   <meta name="twitter:title" content="Idrees Mobolade | Avaia Dev">
    <meta name="twitter:description" content="I build websites, map the land, and turn data into decisions.">
    <meta name="twitter:image" content="https://avaiadev.vercel.app/images/og-image.png?v=2">
+   <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Person","name":"Idrees Mobolade","url":"https://avaiadev.vercel.app/","jobTitle":"Web Developer, GIS and Data Specialist","worksFor":{"@type":"Organization","name":"Avaia Dev"},"sameAs":["https://github.com/idrees4u","https://www.linkedin.com/in/idris-mobolade-93615a3b6","https://t.me/idrees4u","https://instagram.com/idr3es4u"]}
+   </script>
 </head>
 <body>
    <nav class="nav-bar"> 
@@ -41,10 +47,10 @@
             <a href="#home" class = "active">Home</a>
          </li>
          <li>
-          <a href="#project">Projects</a>
+           <a href="#about">About</a>
          </li>
          <li>
-           <a href="#about">About</a>
+          <a href="#project">Projects</a>
          </li>
          <li>
           <a href="#tool">Tools</a>
@@ -67,19 +73,32 @@
       
    </nav>
    <section id="home" class="hero">
-      <h1>Hi, I'm <span class="name">Idrees.</span></h1>
-      <p class="hero-role">
-         <span id="typed"></span>
-      </p>
-      <p class="hero-desc">I build websites, map the land, and turn data into decisions. </p>
-      <a href="#contact" class="btn">Hire me</a>
+      <div class="hero-copy">
+         <h1>Hi, I'm <span class="name">Idrees.</span></h1>
+         <p class="hero-role">
+            <span id="typed">Website Developer</span>
+         </p>
+         <p class="hero-desc">I build websites, map the land, and turn data into decisions.</p>
+         <div class="hero-actions">
+            <a href="#contact" class="btn">Hire me</a>
+            <a href="#project" class="btn btn-secondary">View projects</a>
+         </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+         <img class="hero-visual-icon hero-visual-light" src="images/avaia-icon.svg" alt="" width="180" height="180">
+         <img class="hero-visual-icon hero-visual-dark" src="images/avaia-icon-dark.svg" alt="" width="180" height="180">
+         <p class="hero-visual-brand">avaia</p>
+         <p class="hero-visual-tag">code &bull; gis &bull; data</p>
+         <div class="hero-visual-chips">
+            <span>3 live products</span><span>Web</span><span>GIS</span><span>Data</span>
+         </div>
+      </div>
    </section>
    
    <section id="about" class="section">
       <h2 class="section-title">About</h2>
       <p class="about-text reveal">
-         Avaia was born out of heartbreak, loneliness, and an unhealthy amount of free time.
-         After my babe left, I figured if I couldn't fix my love life, I might as well fix other people's problems, So here we are.
+         I'm Idrees Mobolade, the developer behind Avaia Dev and a surveying graduate. I build websites and web applications, and I bring a surveyor's eye for accuracy to every project.
       </p>
    
       <div class="stack">
@@ -105,8 +124,8 @@
             <div class="chips">
                <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">Python</span>
                <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="">NumPy</span>
-               <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib-icon">Matplotlib</span>
-               <span class="chip"><img src="images/seaborn.png" alt="Seaborn-icon">Seaborn</span>
+               <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg" alt="">Matplotlib</span>
+               <span class="chip"><img src="images/seaborn.png" alt="">Seaborn</span>
                <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt="">TensorFlow</span>
             </div>
          </article>
@@ -117,9 +136,9 @@
                <h3>GIS</h3>
             </div>
             <div class="chips">
-               <span class="chip"><img src="https://cdn.simpleicons.org/qgis" alt="Qgis-Logo">QGIS</span>
-               <span class="chip"><img src="https://cdn.simpleicons.org/arcgis" alt="arcGis-Logo">ArcGIS</span>
-               <span class="chip"><img src="https://cdn.simpleicons.org/googleearth" alt="Google-earth">Google Earth</span>
+               <span class="chip"><img src="https://cdn.simpleicons.org/qgis" alt="">QGIS</span>
+               <span class="chip"><img src="https://cdn.simpleicons.org/arcgis" alt="">ArcGIS</span>
+               <span class="chip"><img src="https://cdn.simpleicons.org/googleearth" alt="">Google Earth</span>
             </div>
          </article>
       </div>
@@ -146,6 +165,7 @@
             <h3>Avaia Bot</h3>
             <p>An AI chatbot that remembers context. Ask anything, get a clear answer, explain a concept, debug Python, or draft an email.</p>
             <p class="card-tech">Flask &bull; Gemini API</p>
+            <a class="card-visit" href="https://avaia-bot.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
          </article>
 
          <article class="card reveal reveal-delay-1">
@@ -157,6 +177,7 @@
             <h3>Avaia Pix</h3>
             <p>An AI image generator. Describe it, get an image — realistic, anime, watercolor, pixel art and more, in seven looks.</p>
             <p class="card-tech">Flask &bull; Cloudflare AI &bull; Pollinations</p>
+            <a class="card-visit" href="https://avaia-pix.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
          </article>
 
          <article class="card reveal reveal-delay-2">
@@ -168,6 +189,7 @@
             <h3>Avaia Med</h3>
             <p>A hospital management system. Patients, doctors, appointments and billing, with admin and staff accounts.</p>
             <p class="card-tech">Flask &bull; SQLite &bull; Turso</p>
+            <a class="card-visit" href="https://avaia-med.vercel.app/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>
          </article>
       </div>
          <div class="carousel-dots" id = "dots">
@@ -178,7 +200,7 @@
    <div class="split">
       <section id="tool" class="section tools-cta">
          <h2 class="section-title">Tools</h2>
-         <p class="section-sub">Products or Tools that ease day-to-day activities</p>
+         <p class="section-sub">Products and tools that ease day-to-day activities.</p>
          <div class="tools-card reveal">
             <span class = "tools-card-icon"><i class="ri-rocket-line"></i></span>
             <h3>My Products</h3>
@@ -200,10 +222,20 @@
          <p class="section-sub">Have a project in mind? Send me a message.</p>
       
          <form class="contact-form reveal" action="https://formspree.io/f/mrpqkoqn" method="POST">
-            <input type="text" name="name" placeholder="Your name" required>
-            <input type="email" name="email" placeholder="Your email" required>
-            <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+            <div class="form-field">
+               <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+               <input id="contact-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+               <label for="contact-email">Your email <span aria-hidden="true">*</span></label>
+               <input id="contact-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+            </div>
+            <div class="form-field">
+               <label for="contact-message">Your message <span aria-hidden="true">*</span></label>
+               <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+            </div>
             <button type="submit" class="btn">Send message</button>
+            <p class="form-note">All fields are required. Prefer chat? Message me on <a href="https://t.me/idrees4u" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
          </form>
          <dialog class="modal" id="form-modal">
             <span class="modal-icon"><i id="form-modal-icon" class="ri-checkbox-circle-line"></i></span>
