@@ -160,20 +160,6 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach(section => observer.observe(section));
 
-const toolsModal = document.querySelector('#tools-modal');
-
-document.querySelector('#tools-open').addEventListener('click', () => {
-  toolsModal.showModal();
-});
-
-document.querySelector('#tools-close').addEventListener('click', () => {
-  toolsModal.close();
-});
-
-// close when clicking the dark area outside the box
-toolsModal.addEventListener('click', (e) => {
-  if (e.target === toolsModal) toolsModal.close();
-});
 
 
 
