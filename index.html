@@ -7,7 +7,7 @@
    <script>
       try { if (localStorage.getItem("avaia-theme") === "dark") { document.documentElement.setAttribute("data-theme", "dark"); } } catch (e) {}
    </script>
-   <link rel="stylesheet" href="style.css?v=26">
+   <link rel="stylesheet" href="style.css?v=27">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
@@ -189,12 +189,12 @@
          <h2 class="section-title">Tools</h2>
          <p class="section-sub">Products and tools that ease day-to-day activities.</p>
          <div class="tools-card reveal">
-            <span class = "tools-card-icon"><i class="ri-rocket-line"></i></span>
-            <h3>My Products</h3>
-            <p>Apps and tools by Avaia, all in one place.</p>
-            <button class="btn" id="tools-open">
-               Explore my tools <i class="ri-arrow-right-up-line"></i>
-            </button>
+            <video class="tool-video" src="images/avaia-watermark-promo.mp4" controls muted loop playsinline preload="metadata"></video>
+            <h3>Avaia Watermark</h3>
+            <p>Batch image watermarking from one command. Text, logo or tiled marks on a whole folder of photos, originals untouched. Free and open source.</p>
+            <a class="btn" href="https://github.com/idrees4u/avaia-watermark" target="_blank" rel="noopener noreferrer">
+               View on GitHub <i class="ri-arrow-right-up-line"></i>
+            </a>
          </div>
       
          <dialog class="modal" id="tools-modal">

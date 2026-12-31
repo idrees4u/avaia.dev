@@ -1424,3 +1424,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+.tool-video{
+   width: min(280px, 100%);
+   aspect-ratio: 9 / 16;
+   object-fit: cover;
+   border-radius: 18px;
+   display: block;
+   margin: 0 auto 1.2rem;
+   background: #0b0b0f;
+}
