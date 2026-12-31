@@ -240,3 +240,19 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('visible'));
 }
+
+// ---------- Avaia Watermark window ----------
+const watermarkWindow = document.querySelector('#watermark-window');
+const watermarkOpen = document.querySelector('#watermark-open');
+const watermarkClose = document.querySelector('#watermark-close');
+if (watermarkWindow && watermarkOpen && watermarkClose) {
+  watermarkOpen.addEventListener('click', () => watermarkWindow.showModal());
+  watermarkClose.addEventListener('click', () => watermarkWindow.close());
+  watermarkWindow.addEventListener('click', (e) => {
+    if (e.target === watermarkWindow) watermarkWindow.close();
+  });
+  watermarkWindow.addEventListener('close', () => {
+    const video = watermarkWindow.querySelector('video');
+    if (video) video.pause();
+  });
+}
