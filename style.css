@@ -1292,6 +1292,9 @@ body{
         radial-gradient(ellipse at 92% 42%, rgba(176,38,255,.06), transparent 30%),
         linear-gradient(rgba(176,38,255,.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(176,38,255,.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+    background-position: center, center, center, center;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
 [data-theme="dark"] .card:hover{ border-color: rgba(176,38,255,.55); }
