@@ -256,3 +256,8 @@ if (watermarkWindow && watermarkOpen && watermarkClose) {
     if (video) video.pause();
   });
 }
+
+// shrink navbar on scroll
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });

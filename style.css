@@ -1466,3 +1466,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
    line-height: 1;
    cursor: pointer;
 }
+
+/* shrink on scroll */
+.nav-bar{ transition: padding 0.3s ease, box-shadow 0.3s ease; }
+.logo-icon{ transition: width 0.3s ease, height 0.3s ease; }
+.nav-bar.scrolled{ padding-top: 6px; padding-bottom: 6px; }
+@media (max-width: 800px){
+    .nav-bar.scrolled{ padding-top: 4px; padding-bottom: 4px; }
+    .nav-bar.scrolled .logo-icon{ width: 28px; height: 28px; }
+}
