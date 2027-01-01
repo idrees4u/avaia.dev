@@ -148,9 +148,16 @@ a,button{
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-.nav-actions button:hover{
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
+@media (hover: hover){
+    .nav-actions button:hover{
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
+    }
+}
+.nav-actions .menu-toggle:focus:not(:focus-visible){
+    background: transparent;
+    color: var(--color-text);
+    outline: none;
 }
 
 .hero{
