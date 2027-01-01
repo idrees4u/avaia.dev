@@ -154,10 +154,14 @@ a,button{
         color: var(--color-primary);
     }
 }
+.nav-actions .menu-toggle,
+.nav-actions .menu-toggle:hover,
+.nav-actions .menu-toggle:active,
 .nav-actions .menu-toggle:focus:not(:focus-visible){
     background: transparent;
     color: var(--color-text);
     outline: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .hero{

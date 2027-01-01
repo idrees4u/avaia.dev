@@ -52,7 +52,7 @@ function setMenu(open) {
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
-menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+menuBtn.addEventListener('click', () => { setMenu(!nav.classList.contains('open')); menuBtn.blur(); });
 
 // close after picking a link
 links.forEach(link => link.addEventListener('click', () => setMenu(false)));
