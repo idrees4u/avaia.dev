@@ -1290,16 +1290,16 @@ body{
     background-image:
         radial-gradient(ellipse at 8% 8%, rgba(176,38,255,.10), transparent 32%),
         radial-gradient(ellipse at 92% 42%, rgba(176,38,255,.06), transparent 30%),
-        linear-gradient(rgba(176,38,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(176,38,255,.045) 1px, transparent 1px);
+        linear-gradient(rgba(176,38,255,.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176,38,255,.09) 1px, transparent 1px);
 }
 
 [data-theme="dark"] .card:hover{ border-color: rgba(176,38,255,.55); }
 
 [data-theme="dark"] .hero::after{
-    border-color: rgba(176,38,255,.22);
+    border-color: rgba(176,38,255,.38);
     background:
-        radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(176,38,255,.09) 34.5% 35%, transparent 35.5% 54%, rgba(176,38,255,.18) 54.5% 55%, transparent 55.5%),
+        radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(176,38,255,.20) 34.5% 35%, transparent 35.5% 54%, rgba(176,38,255,.32) 54.5% 55%, transparent 55.5%),
         radial-gradient(circle at 50% 50%, rgba(176,38,255,.07), transparent 68%);
     box-shadow: 0 0 0 22px rgba(176,38,255,.03), 0 0 0 46px rgba(176,38,255,.025);
 }
