@@ -1132,7 +1132,7 @@ body{
 
 @media (max-width: 800px){
     .nav-bar{
-        border-radius: 10px;
+        border-radius: 999px;
         background: #FFFFFF;
         box-shadow: 0 5px 18px rgba(23,36,59,.045);
     }
