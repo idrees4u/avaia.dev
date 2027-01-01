@@ -1470,12 +1470,3 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
    cursor: pointer;
 }
 
-/* shrink on scroll */
-.nav-bar{ transition: padding 0.3s ease, box-shadow 0.3s ease; }
-.logo-icon{ transition: width 0.3s ease, height 0.3s ease; }
-.nav-bar.scrolled{ padding-top: 8px; padding-bottom: 8px; }
-.nav-bar.scrolled .menu-toggle{ width: 32px; height: 32px; }
-@media (max-width: 800px){
-    .nav-bar.scrolled{ padding-top: 7px; padding-bottom: 7px; }
-    .nav-bar.scrolled .logo-icon{ width: 30px; height: 30px; }
-}
