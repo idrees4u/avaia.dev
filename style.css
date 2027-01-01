@@ -210,7 +210,7 @@ a,button{
     display: inline-block;
     align-self: flex-start;
     margin-top: var(--space-lg);
-    padding: 10px 22px;
+    padding: 14px 28px;
     border-radius: 999px;
     background: var(--color-primary);
     color: #fff;
