@@ -1,15 +1,15 @@
 :root{
     /* Colors */
-    --color-primary: #2855C5;
-    --color-background: #F4F7FC;
-    --color-text: #17243B;
-    --color-muted: #63718A;
-    --color-border: #DCE5F2;
+    --color-primary: #6C2BD9;
+    --color-background: #FAF9FC;
+    --color-text: #1A1A1E;
+    --color-muted: #5F5A6E;
+    --color-border: #E8E4F2;
     --color-surface: #FFFFFF;
-    --color-primary-soft: #E7EEFC;
+    --color-primary-soft: #F1EBFC;
     --glass-bg-1: #FFFFFF;
     --glass-bg-2: #FFFFFF;
-    --glass-border: #DCE5F2;
+    --glass-border: #E8E4F2;
     --glass-highlight: transparent;
     
     --font-family: Arial, sans-serif;
@@ -932,17 +932,17 @@ button.btn{
 
 
 /* -------------------------------------------------------
-   AVAIA / BLUE EDITION
-   Blue + teal + warm amber. Flat surfaces, no glass.
+   AVAIA / PURPLE EDITION
+   Flat purple + white. No glow, no gradient.
 -------------------------------------------------------- */
 :root{
-    --color-primary: #2855C5;
-    --color-background: #F4F7FC;
-    --color-text: #17243B;
-    --color-muted: #63718A;
-    --color-border: #DCE5F2;
+    --color-primary: #6C2BD9;
+    --color-background: #FAF9FC;
+    --color-text: #1A1A1E;
+    --color-muted: #5F5A6E;
+    --color-border: #E8E4F2;
     --color-surface: #FFFFFF;
-    --color-primary-soft: #E7EEFC;
+    --color-primary-soft: #F1EBFC;
     --accent-teal: #159A9C;
     --accent-amber: #E5A04B;
 }
@@ -952,12 +952,10 @@ body{
     isolation: isolate;
     background-color: var(--color-background);
     background-image:
-        radial-gradient(ellipse at 8% 8%, rgba(40,85,197,.075), transparent 32%),
-        radial-gradient(ellipse at 92% 42%, rgba(21,154,156,.055), transparent 30%),
-        linear-gradient(rgba(40,85,197,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(40,85,197,.035) 1px, transparent 1px);
-    background-size: auto, auto, 34px 34px, 34px 34px;
-    background-position: center, center, center, center;
+        linear-gradient(rgba(108,43,217,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,43,217,.035) 1px, transparent 1px);
+    background-size: 34px 34px, 34px 34px;
+    background-position: center, center;
 }
 
 .nav-bar{
@@ -992,12 +990,12 @@ body{
     top: 17%;
     width: clamp(170px, 24vw, 310px);
     aspect-ratio: 1;
-    border: 1px solid rgba(40,85,197,.16);
+    border: 1px solid rgba(108,43,217,.16);
     border-radius: 50%;
     background:
-        radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(40,85,197,.07) 34.5% 35%, transparent 35.5% 54%, rgba(21,154,156,.16) 54.5% 55%, transparent 55.5%),
-        radial-gradient(circle at 50% 50%, rgba(40,85,197,.06), transparent 68%);
-    box-shadow: 0 0 0 22px rgba(40,85,197,.025), 0 0 0 46px rgba(21,154,156,.025);
+        radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(108,43,217,.07) 34.5% 35%, transparent 35.5% 54%, rgba(108,43,217,.10) 54.5% 55%, transparent 55.5%),
+        radial-gradient(circle at 50% 50%, rgba(108,43,217,.06), transparent 68%);
+    box-shadow: 0 0 0 22px rgba(108,43,217,.025), 0 0 0 46px rgba(108,43,217,.025);
     pointer-events: none;
 }
 
@@ -1007,7 +1005,7 @@ body{
 }
 
 .hero .name{ color: var(--color-primary); }
-.typed-cursor{ color: var(--accent-teal); }
+.typed-cursor{ color: var(--color-primary); }
 
 .btn,
 .modal-close{
@@ -1041,7 +1039,7 @@ body{
 
 .card:hover{
     transform: translateY(-3px);
-    border-color: rgba(40,85,197,.45);
+    border-color: rgba(108,43,217,.45);
 }
 
 .card-img{ border-radius: 8px; }
